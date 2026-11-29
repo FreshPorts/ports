@@ -1,13 +1,5 @@
-# Created by: Dan Langille <dan@langille.org>
-#
-# fp-listen listens for PostgreSQL NOTIFY events
-# and clears cache.
-#
-# Copyright (c) 2002-2026 Dan Langille
-#
-
 PORTNAME=	freshports-fp-listen
-PORTVERSION=	2.1.0
+PORTVERSION=	2.1.1
 PORTREVISION=	0
 CATEGORIES=	freshports
 MASTER_SITES=	# none
