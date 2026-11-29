@@ -1,13 +1,6 @@
-# Created by: Dan Langille <dan@langille.org>
-#
-# Install the periodics needed by FreshPorts
-#
-# Copyright (c) Dan Langille
-#
-
 PORTNAME=	freshports-periodics
-PORTVERSION=	1.5.4
-PORTREVISION=	1
+PORTVERSION=	1.5.5
+PORTREVISION=	0
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 
