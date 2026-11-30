@@ -1,12 +1,5 @@
-# Created by: Dan Langille <dan@langille.org>
-#
-# Install the  modules needed by FreshPorts ingress
-#
-# Copyright (c) 2002-2026 Dan Langille
-#
-
 PORTNAME=	freshports-ingress-modules
-PORTVERSION=	2.3.9
+PORTVERSION=	2.3.10
 PORTREVISION=	0
 CATEGORIES=	freshports
 MASTER_SITES=	# none
