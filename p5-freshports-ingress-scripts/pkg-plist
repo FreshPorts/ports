@@ -45,6 +45,7 @@ etc/cron.d/freshports-compare-daily-index
 %%FP_LIBEXEC%%/check_report_logs.pl
 %%FP_LIBEXEC%%/checkaddress.pl
 %%FP_LIBEXEC%%/checkout-branch
+%%FP_LIBEXEC%%/clear_new_ports_cache.pl
 %%FP_LIBEXEC%%/current-list-of-valid-abi.sh
 %%FP_LIBEXEC%%/config.sh
 %%FP_LIBEXEC%%/daily_rendering_times.pl
@@ -66,6 +67,7 @@ etc/cron.d/freshports-compare-daily-index
 %%FP_LIBEXEC%%/helper_scripts/inject-recent-errors.sh
 %%FP_LIBEXEC%%/helper_scripts/inject-retry-raw.sh
 %%FP_LIBEXEC%%/helper_scripts/set_hourly_flags.sh
+%%FP_LIBEXEC%%/helper_scripts/set_test_master_port_flag.sh
 @sample %%FP_LIBEXEC%%/helper_scripts/website-clear-all-cache.sample
 %%FP_LIBEXEC%%/hourly_stats.pl
 %%FP_LIBEXEC%%/job-waiting.pl
