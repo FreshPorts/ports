@@ -4,9 +4,13 @@
 #
 # Install the perl modules needed by dev FreshPorts ingress
 #
+# For hosts which run ingress-modules from a git checkout instead of the
+# p5-freshports-ingress-modules package.  Keep RUN_DEPENDS the same as
+# that port's.
+#
 
 PORTNAME=	FreshPorts-Modules-Dependencies
-PORTVERSION=	1.1.20
+PORTVERSION=	1.1.21
 PORTREVISION=	0
 CATEGORIES=	freshports
 MASTER_SITES=	# none
@@ -36,7 +40,6 @@ RUN_DEPENDS+=	p5-Class-Observable>0:devel/p5-Class-Observable \
 		p5-Unix-Syslog>0:sysutils/p5-Unix-Syslog \
 		p5-XML-Node>0:textproc/p5-XML-Node \
 		p5-XML-Writer>0:textproc/p5-XML-Writer \
-		subversion>0:devel/subversion \
 		sudo>0:security/sudo
 
 WANT_PGSQL=	client
