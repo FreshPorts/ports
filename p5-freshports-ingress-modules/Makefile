@@ -1,5 +1,5 @@
 PORTNAME=	freshports-ingress-modules
-PORTVERSION=	2.3.10
+PORTVERSION=	2.3.11
 PORTREVISION=	0
 CATEGORIES=	freshports
 MASTER_SITES=	# none
@@ -53,14 +53,28 @@ SUB_LIST+=	FP_LOGDIR=${FP_LOGDIR} \
 		FRESHPORTS_GROUP=freshports \
 		FRESHPORTS_USER=freshports
 
+# config.pm (host settings) and config_secrets.pm (database passwords)
+# are per-host files kept in ETCDIR; the code finds them through symlinks
+# in its own directory.  config_defaults.pm is code: installed and replaced
+# like any other module.
+CONF_FILES=	config.pm config_secrets.pm
+
 .include <bsd.port.pre.mk>
+
+post-patch:
+# config_defaults.pm names the scripts directory; follow PREFIX
+	${REINPLACE_CMD} -e 's|/usr/local/libexec/freshports|${PREFIX}/libexec/freshports|' \
+		${WRKSRC}/config_defaults.pm
+	${RM} ${WRKSRC}/config_defaults.pm.bak
 
 post-install:
 # move configuration files to the right place
 	${MKDIR} ${STAGEDIR}${ETCDIR}
-	${INSTALL_DATA} ${WRKSRC}/config.pm.sample  ${STAGEDIR}${ETCDIR}
+.for _conf in ${CONF_FILES}
+	${INSTALL_DATA} ${WRKSRC}/${_conf}.sample ${STAGEDIR}${ETCDIR}
 
 # symlinks from code dir to ETCDIR
-	${LN} -sf ${ETCDIR}/config.pm ${STAGEDIR}/${SITE_PERL}/FreshPorts
+	${LN} -sf ${ETCDIR}/${_conf} ${STAGEDIR}/${SITE_PERL}/FreshPorts
+.endfor
 
 .include <bsd.port.post.mk>

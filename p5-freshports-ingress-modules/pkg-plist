@@ -1,4 +1,5 @@
-@sample(root,freshports,640) %%ETCDIR%%/config.pm.sample
+@sample(root,freshports,644) %%ETCDIR%%/config.pm.sample
+@sample(root,freshports,640) %%ETCDIR%%/config_secrets.pm.sample
 %%SITE_PERL%%/FreshPorts/announcements.pm
 %%SITE_PERL%%/FreshPorts/branches.pm
 %%SITE_PERL%%/FreshPorts/caching.pm
@@ -12,6 +13,8 @@
 %%SITE_PERL%%/FreshPorts/commit_log_ports_ignore.pm
 %%SITE_PERL%%/FreshPorts/committer_opt_in.pm
 %%SITE_PERL%%/FreshPorts/config.pm
+%%SITE_PERL%%/FreshPorts/config_defaults.pm
+%%SITE_PERL%%/FreshPorts/config_secrets.pm
 %%SITE_PERL%%/FreshPorts/constants.pm
 %%SITE_PERL%%/FreshPorts/database.pm
 %%SITE_PERL%%/FreshPorts/db_utils.pm
