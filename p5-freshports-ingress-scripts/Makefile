@@ -1,5 +1,5 @@
 PORTNAME=	freshports-ingress-scripts
-PORTVERSION=	2.3.19
+PORTVERSION=	2.3.20
 PORTREVISION=	0
 CATEGORIES=	freshports
 MASTER_SITES=	# none
@@ -21,13 +21,15 @@ NO_BUILD=	YES
 
 SHEBANG_FILES=	index_pkgversions.py process_vuxml_import_temp_file.py
 
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}pygit2>0:devel/py-pygit2 \
+RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}psycopg2>0:databases/py-psycopg2@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}pygit2>0:devel/py-pygit2 \
 		git-lite>0:devel/git@lite \
 		logcheck>0:security/logcheck \
 		p5-DBD-Pg>0:databases/p5-DBD-Pg \
 		p5-File-Temp>0:devel/p5-File-Temp \
-		p5-freshports-ingress-modules>=2.3.4:freshports/p5-freshports-ingress-modules \
+		p5-freshports-ingress-modules>=2.3.11:freshports/p5-freshports-ingress-modules \
 		p5-IO-String>0:devel/p5-IO-String \
+		p5-Text-CSV_XS>0:textproc/p5-Text-CSV_XS \
 		p5-Text-Wrapper>0:textproc/p5-Text-Wrapper \
 		p5-XML-DOM-XPath>=0:textproc/p5-XML-DOM-XPath \
 		p5-XML-Writer>0:textproc/p5-XML-Writer \
@@ -74,6 +76,13 @@ SUB_FILES=	freshports-compare-daily-index.cron \
 		freshports.conf.newsyslog.conf freshports.conf.syslog.conf
 
 .include <bsd.port.pre.mk>
+
+post-patch:
+# config.sh.sample sources config_defaults.sh from SCRIPTDIR, and
+# config_defaults.sh defaults SCRIPTDIR; both follow PREFIX
+	${REINPLACE_CMD} -e 's|/usr/local/libexec/freshports|${PREFIX}/${FP_LIBEXEC}|' \
+		${WRKSRC}/config.sh.sample ${WRKSRC}/config_defaults.sh
+	${RM} ${WRKSRC}/config.sh.sample.bak ${WRKSRC}/config_defaults.sh.bak
 
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/etc/cron.d
