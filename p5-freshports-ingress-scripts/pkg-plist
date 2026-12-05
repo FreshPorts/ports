@@ -24,6 +24,7 @@ etc/cron.d/freshports-compare-daily-index
 %%FP_LIBEXEC%%/Jail/scripts/make-flavors-package-names.sh
 %%FP_LIBEXEC%%/Jail/scripts/make-master-port-test.sh
 %%FP_LIBEXEC%%/Jail/scripts/make-master-sites-all.sh
+%%FP_LIBEXEC%%/Jail/scripts/make-option-depends.sh
 %%FP_LIBEXEC%%/Jail/scripts/make-pkg-message-in.sh
 %%FP_LIBEXEC%%/Jail/scripts/make-port.sh
 %%FP_LIBEXEC%%/Jail/scripts/make-showconfig.sh
@@ -42,6 +43,7 @@ etc/cron.d/freshports-compare-daily-index
 %%FP_LIBEXEC%%/categories_rebuild_search_html.sh
 %%FP_LIBEXEC%%/categories_update_descriptions.pl
 %%FP_LIBEXEC%%/category_history_update.pl
+%%FP_LIBEXEC%%/check-credentials.pl
 %%FP_LIBEXEC%%/check_report_logs.pl
 %%FP_LIBEXEC%%/checkaddress.pl
 %%FP_LIBEXEC%%/checkout-branch
@@ -96,6 +98,7 @@ etc/cron.d/freshports-compare-daily-index
 %%FP_LIBEXEC%%/refresh-abi.sh
 %%FP_LIBEXEC%%/refresh-each-port.pl
 %%FP_LIBEXEC%%/refresh-each-port-of-commit.pl
+%%FP_LIBEXEC%%/refresh-stale-depends.sh
 %%FP_LIBEXEC%%/report-new-ports.pl
 %%FP_LIBEXEC%%/report-notification.pl
 %%FP_LIBEXEC%%/report-notification-packages.pl
@@ -134,6 +137,7 @@ etc/cron.d/freshports-compare-daily-index
 %%FP_JAIL_PATH%%/make-generate-plist.sh
 %%FP_JAIL_PATH%%/make-master-port-test.sh
 %%FP_JAIL_PATH%%/make-master-sites-all.sh
+%%FP_JAIL_PATH%%/make-option-depends.sh
 %%FP_JAIL_PATH%%/make-port.sh
 %%FP_JAIL_PATH%%/make-pkg-message-in.sh
 %%FP_JAIL_PATH%%/make-showconfig.sh
@@ -159,5 +163,6 @@ etc/cron.d/freshports-compare-daily-index
 %%FP_LIBEXEC%%/latest-commits.sh
 %%FP_LIBEXEC%%/refresh-from-index.sh
 %%FP_LIBEXEC%%/refresh-listed-ports.pl
+%%FP_LIBEXEC%%/set-option-depends.pl
 %%FP_LIBEXEC%%/set-pkgversion-build-run-depends.pl
 %%FP_LIBEXEC%%/check_jail_osversion

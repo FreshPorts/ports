@@ -1,5 +1,5 @@
 PORTNAME=	freshports-ingress-scripts
-PORTVERSION=	2.3.20
+PORTVERSION=	2.3.21
 PORTREVISION=	0
 CATEGORIES=	freshports
 MASTER_SITES=	# none
@@ -27,7 +27,7 @@ RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}psycopg2>0:databases/py-psycopg2@${PY_FLAVO
 		logcheck>0:security/logcheck \
 		p5-DBD-Pg>0:databases/p5-DBD-Pg \
 		p5-File-Temp>0:devel/p5-File-Temp \
-		p5-freshports-ingress-modules>=2.3.11:freshports/p5-freshports-ingress-modules \
+		p5-freshports-ingress-modules>=2.3.12:freshports/p5-freshports-ingress-modules \
 		p5-IO-String>0:devel/p5-IO-String \
 		p5-Text-CSV_XS>0:textproc/p5-Text-CSV_XS \
 		p5-Text-Wrapper>0:textproc/p5-Text-Wrapper \
@@ -54,8 +54,9 @@ FP_LIBEXEC=		libexec/freshports
 JAIL_SCRIPTS=	cat-descr.sh make-category-comment.sh \
 		make-flavors-package-names.sh make-generate-plist.sh \
 		make-master-port-test.sh make-master-sites-all.sh \
+		make-option-depends.sh \
 		make-pkg-message-in.sh make-port.sh make-showconfig.sh \
-		realpath.sh vars.sh.sample
+		realpath.sh vars.sh.sample 
 
 CACHE_SUBDIRS=	daily html news ports spooling
 
