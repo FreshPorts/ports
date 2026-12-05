@@ -27,6 +27,7 @@
 %%SITE_PERL%%/FreshPorts/package_flavors.pm
 %%SITE_PERL%%/FreshPorts/port.pm
 %%SITE_PERL%%/FreshPorts/port_dependencies.pm
+%%SITE_PERL%%/FreshPorts/port_dependencies_options.pm
 %%SITE_PERL%%/FreshPorts/ports_categories.pm
 %%SITE_PERL%%/FreshPorts/ports_generate_plist.pm
 %%SITE_PERL%%/FreshPorts/ports_vulnerable.pm
