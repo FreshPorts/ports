@@ -1,16 +1,6 @@
-# Created by: Dan Langille <dan@langille.org>
-# $FreeBSD$
-#
-# $Id: Makefile,v 1.4 2011-06-14 17:32:41 dan Exp $
-#
-# Install the www needed by FreshSource
-#
-# Copyright (c) 2002-2026 Dan Langille
-#
-
 PORTNAME=	freshsource
-DISTVERSION=	2.3.15.2
-PORTREVISION=	3
+DISTVERSION=	2.3.16
+PORTREVISION=	0
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMESUFFIX=	-www
