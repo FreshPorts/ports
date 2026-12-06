@@ -1,6 +1,6 @@
 PORTNAME=	freshports
 DISTVERSION=	2.16.40
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMESUFFIX=	-www
@@ -8,6 +8,9 @@ PKGNAMESUFFIX=	-www
 MAINTAINER=	dan@langille.org
 COMMENT=	For use by Dan Langille only
 WWW=		https://github.com/FreshPorts/freshports
+
+LICENSE=	BSD2CLAUSE
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		perl5 php python
 
@@ -64,7 +67,8 @@ do-install:
 	${RM} -rf ${WRKSRC}/docs
 
 # install everything +x, because it's easier
-	@(cd ${WRKSRC} && ${COPYTREE_BIN} . ${STAGEDIR}${WWWDIR})
+# .gitignore files are for git checkouts only
+	@(cd ${WRKSRC} && ${COPYTREE_BIN} . ${STAGEDIR}${WWWDIR} "! -name .gitignore")
 
 # shown in the page source by freshports_PackageVersionComment()
 	${ECHO_CMD} ${PKGVERSION} > ${STAGEDIR}${WWWDIR}/VERSION
