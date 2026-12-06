@@ -56,8 +56,8 @@ do-install:
 	${RM} ${WRKSRC}/README.md
 
 # install everything +x, because it's easier
-# LICENSE goes to share/licenses via LICENSE_FILE; .gitignore is for git checkouts only
-	@(cd ${WRKSRC} && ${COPYTREE_BIN} . ${STAGEDIR}${WWWDIR} "! -name LICENSE ! -name .gitignore")
+# .gitignore is for git checkouts only
+	@(cd ${WRKSRC} && ${COPYTREE_BIN} . ${STAGEDIR}${WWWDIR} "! -name .gitignore")
 
 # shown in FreshPorts other-copyrights.php by freshports_WebserverVersionComments()
 	${ECHO_CMD} ${PKGVERSION} > ${STAGEDIR}${WWWDIR}/VERSION
