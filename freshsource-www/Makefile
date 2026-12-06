@@ -1,6 +1,6 @@
 PORTNAME=	freshsource
 DISTVERSION=	2.3.16
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMESUFFIX=	-www
@@ -8,6 +8,9 @@ PKGNAMESUFFIX=	-www
 MAINTAINER=	dan@langille.org
 COMMENT=	For use by Dan Langille only
 WWW=		https://github.com/FreshPorts/freshsource
+
+LICENSE=	BSD2CLAUSE
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	freshports-www>=2.16.33:freshports/freshports-www \
 		nginx>0:www/nginx
@@ -53,7 +56,8 @@ do-install:
 	${RM} ${WRKSRC}/README.md
 
 # install everything +x, because it's easier
-	@(cd ${WRKSRC} && ${COPYTREE_BIN} . ${STAGEDIR}${WWWDIR})
+# LICENSE goes to share/licenses via LICENSE_FILE; .gitignore is for git checkouts only
+	@(cd ${WRKSRC} && ${COPYTREE_BIN} . ${STAGEDIR}${WWWDIR} "! -name LICENSE ! -name .gitignore")
 
 # shown in FreshPorts other-copyrights.php by freshports_WebserverVersionComments()
 	${ECHO_CMD} ${PKGVERSION} > ${STAGEDIR}${WWWDIR}/VERSION
