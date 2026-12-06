@@ -49,6 +49,7 @@ etc/cron.d/freshports-compare-daily-index
 %%FP_LIBEXEC%%/checkout-branch
 %%FP_LIBEXEC%%/clear_new_ports_cache.pl
 %%FP_LIBEXEC%%/current-list-of-valid-abi.sh
+%%FP_LIBEXEC%%/config-convert.pl
 %%FP_LIBEXEC%%/config.sh
 %%FP_LIBEXEC%%/config_defaults.sh
 %%FP_LIBEXEC%%/daily_rendering_times.pl
