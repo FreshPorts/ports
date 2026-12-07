@@ -34,6 +34,7 @@ etc/cron.d/freshports-compare-daily-index
 %%FP_LIBEXEC%%/LICENSE
 @mode 444
 %%FP_LIBEXEC%%/README.md
+%%FP_LIBEXEC%%/docs/stale-depends.md
 @mode
 %%FP_LIBEXEC%%/add-new-abi.sh
 %%FP_LIBEXEC%%/announce.pl
