@@ -20,6 +20,7 @@
 %%WWWDIR%%/classes/abi.php
 %%WWWDIR%%/classes/announcements.php
 %%WWWDIR%%/classes/badges.php
+%%WWWDIR%%/classes/bar-graphs.php
 %%WWWDIR%%/classes/cache-category.php
 %%WWWDIR%%/classes/cache-commit.php
 %%WWWDIR%%/classes/cache-file.php
@@ -285,7 +286,6 @@
 %%WWWDIR%%/www/generate_content.php
 %%WWWDIR%%/www/google0852121516b75cac.html
 %%WWWDIR%%/www/graphs.php
-%%WWWDIR%%/www/graphs/bar-graphs.php
 %%WWWDIR%%/www/graphs/graph.php
 %%WWWDIR%%/www/graphs/graphclick.php
 %%WWWDIR%%/www/graphs/tahoma.ttf
