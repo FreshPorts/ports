@@ -1,6 +1,6 @@
 PORTNAME=	freshports-ingress-scripts
 PORTVERSION=	2.3.25
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMEPREFIX=	p5-
@@ -27,7 +27,7 @@ RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}psycopg2>0:databases/py-psycopg2@${PY_FLAVO
 		logcheck>0:security/logcheck \
 		p5-DBD-Pg>0:databases/p5-DBD-Pg \
 		p5-File-Temp>0:devel/p5-File-Temp \
-		p5-freshports-ingress-modules>=2.3.12:freshports/p5-freshports-ingress-modules \
+		p5-freshports-ingress-modules>=2.3.13:freshports/p5-freshports-ingress-modules \
 		p5-IO-String>0:devel/p5-IO-String \
 		p5-Text-CSV_XS>0:textproc/p5-Text-CSV_XS \
 		p5-Text-Wrapper>0:textproc/p5-Text-Wrapper \
