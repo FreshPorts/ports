@@ -1,5 +1,5 @@
 PORTNAME=	freshports-ingress-scripts
-PORTVERSION=	2.3.26
+PORTVERSION=	2.3.27
 PORTREVISION=	0
 CATEGORIES=	freshports
 MASTER_SITES=	# none
