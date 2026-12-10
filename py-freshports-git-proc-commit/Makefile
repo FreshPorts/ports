@@ -1,12 +1,5 @@
-# Created by: Dan Langille <dan@langille.org>
-#
-# Install the scripts needed by FreshPorts ingress - for git processing
-#
-# Copyright (c) 2002-2026 Dan Langille
-#
-
 PORTNAME=	freshports-git-proc-commit
-PORTVERSION=	0.2.8
+PORTVERSION=	0.2.9
 PORTREVISION=	0
 CATEGORIES=	freshports
 MASTER_SITES=	# none
