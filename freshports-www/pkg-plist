@@ -165,6 +165,7 @@
 %%WWWDIR%%/locale/de_DE/LC_MESSAGES/freshports.po
 %%WWWDIR%%/locale/es_ES/LC_MESSAGES/freshports.po
 %%WWWDIR%%/locale/fr_CA/LC_MESSAGES/freshports.po
+%%WWWDIR%%/locale/it_IT/LC_MESSAGES/freshports.po
 %%WWWDIR%%/locale/pt_BR/LC_MESSAGES/freshports.po
 %%WWWDIR%%/locale/ru_RU/LC_MESSAGES/freshports.po
 %%WWWDIR%%/locale/tr_TR/LC_MESSAGES/freshports.po
