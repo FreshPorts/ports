@@ -1,6 +1,6 @@
 PORTNAME=	freshports
 PORTVERSION=	2.2.3
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMESUFFIX=	-www-dependencies
@@ -57,6 +57,7 @@ RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}freshports-fp-listen>=1.0.2:freshports/py-f
 		gettext-tools>0:devel/gettext-tools \
 		libucl>0:textproc/libucl \
 		nginx:www/nginx \
+		${PHP_PKGNAMEPREFIX}bacon-qr-code>=3.1.1:graphics/php-bacon-qr-code@${PHP_FLAVOR} \
 		php${PHP_VER}-pear-HTML_Page2>0:devel/pear-HTML_Page2 \
 		php${PHP_VER}-pear-Pager>0:devel/pear-Pager \
 		phpmailer6>0:mail/phpmailer6
