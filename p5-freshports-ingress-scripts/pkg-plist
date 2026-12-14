@@ -96,11 +96,13 @@ etc/cron.d/freshports-compare-daily-index
 %%FP_LIBEXEC%%/process_vuxml.pl
 %%FP_LIBEXEC%%/process_vuxml.sh
 %%FP_LIBEXEC%%/process_vuxml_import_temp_file.py
+%%FP_LIBEXEC%%/prune-distfiles.sh
 %%FP_LIBEXEC%%/purge_old_password_tokens.pl
 %%FP_LIBEXEC%%/queue-status.pl
 %%FP_LIBEXEC%%/refresh-abi.sh
 %%FP_LIBEXEC%%/refresh-each-port.pl
 %%FP_LIBEXEC%%/refresh-each-port-of-commit.pl
+%%FP_LIBEXEC%%/refresh-generated-pkg-messages.sh
 %%FP_LIBEXEC%%/refresh-stale-depends.sh
 %%FP_LIBEXEC%%/report-new-ports.pl
 %%FP_LIBEXEC%%/report-notification.pl
