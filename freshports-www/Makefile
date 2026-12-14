@@ -1,6 +1,6 @@
 PORTNAME=	freshports
 DISTVERSION=	2.16.45
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMESUFFIX=	-www
@@ -47,7 +47,9 @@ CONF_FILES=	config.sh database.php freshports.conf.php freshports.net.conf \
 		virtualhost-common.conf virtualhost-common-ssl.conf
 INC_FILES=	common.php constants.local.php
 
-RUN_DEPENDS+=	${PHP_PKGNAMEPREFIX}laminas-feed>=2.26:www/php-laminas-feed@${PHP_FLAVOR} \
+RUN_DEPENDS+=	${PHP_PKGNAMEPREFIX}bacon-qr-code>=3.1.1:graphics/php-bacon-qr-code@${PHP_FLAVOR} \
+		${PHP_PKGNAMEPREFIX}laminas-feed>=2.26:www/php-laminas-feed@${PHP_FLAVOR} \
+		${PHP_PKGNAMEPREFIX}lbuchs-webauthn>=2.2.0:security/php-lbuchs-webauthn@${PHP_FLAVOR} \
 		${PHP_PKGNAMEPREFIX}url-highlight>=4.0.1:www/php-url-highlight@${PHP_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}freshports-fp-listen>=1.0.2:freshports/py-freshports-fp-listen@${PY_FLAVOR} \
 		gettext-tools>0:devel/gettext-tools \
