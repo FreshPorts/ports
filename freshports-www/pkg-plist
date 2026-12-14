@@ -153,12 +153,15 @@
 %%WWWDIR%%/include/list-of-ports.php
 %%WWWDIR%%/include/login.php
 %%WWWDIR%%/include/new-user.php
+%%WWWDIR%%/include/passkey.php
 %%WWWDIR%%/include/password-reset-via-token.php
 %%WWWDIR%%/include/pkg_process.inc
 %%WWWDIR%%/include/pkg_utils.inc
 %%WWWDIR%%/include/redirect-back.php
+%%WWWDIR%%/include/second-factor.php
 %%WWWDIR%%/include/spam-filter-information.php
 %%WWWDIR%%/include/system-status-page.php
+%%WWWDIR%%/include/totp.php
 %%WWWDIR%%/include/watch-lists.php
 %%WWWDIR%%/locale/README.md
 %%WWWDIR%%/locale/freshports.pot
@@ -181,6 +184,8 @@
 %%WWWDIR%%/scripts/i18n-extract.sh
 %%WWWDIR%%/testing/math.php
 %%WWWDIR%%/testing/interate-all-ports-pkg_prefix_sort.php
+%%WWWDIR%%/testing/passkey-test.php
+%%WWWDIR%%/testing/totp-test.php
 %%WWWDIR%%/vendor/autoload.php
 %%WWWDIR%%/vendor/composer/ClassLoader.php
 %%WWWDIR%%/vendor/composer/InstalledVersions.php
@@ -413,8 +418,10 @@
 %%WWWDIR%%/www/javascript/graphs.js
 %%WWWDIR%%/www/javascript/jquery-3.6.0.min.js
 %%WWWDIR%%/www/javascript/jquery.flot.min.js
+%%WWWDIR%%/www/javascript/passkey.js
 %%WWWDIR%%/www/language.php
 %%WWWDIR%%/www/legal.php
+%%WWWDIR%%/www/login-totp.php
 %%WWWDIR%%/www/login.php
 %%WWWDIR%%/www/logout.php
 %%WWWDIR%%/www/manifest.json
@@ -425,6 +432,7 @@
 %%WWWDIR%%/www/other-copyrights.php
 %%WWWDIR%%/www/opensearch.php
 %%WWWDIR%%/www/package.php
+%%WWWDIR%%/www/passkey-setup.php
 %%WWWDIR%%/www/password-reset-via-token.php
 %%WWWDIR%%/www/pkg_upload.php
 %%WWWDIR%%/www/port-watch.php
@@ -453,6 +461,7 @@
 %%WWWDIR%%/www/survey/index.html
 %%WWWDIR%%/www/test-lists.php
 %%WWWDIR%%/www/testing.php
+%%WWWDIR%%/www/totp-setup.php
 %%WWWDIR%%/www/vuxml.php
 %%WWWDIR%%/www/watch-categories.php
 %%WWWDIR%%/www/watch-list-maintenance.php
