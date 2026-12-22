@@ -59,6 +59,7 @@ etc/cron.d/freshports-compare-daily-index
 %%FP_LIBEXEC%%/delete-depcreated-abi.sh
 %%FP_LIBEXEC%%/fetch-cvs-file.sh
 %%FP_LIBEXEC%%/fetch-svn-file.sh
+%%FP_LIBEXEC%%/find-missing-depends.sh
 %%FP_LIBEXEC%%/find-mk-uses-ports.sh
 %%FP_LIBEXEC%%/get-list-of-current-categories.sh
 %%FP_LIBEXEC%%/git-checkout.sh
