@@ -68,6 +68,12 @@ fp_portscout_upstream_enable="YES"
 # daily refresh of the supported FreeBSD branches
 fp_supported_releases_enable="YES"
 
+# daily: clear the cached pages of ports which are no longer new
+fp_clear_new_ports_cache_enable="YES"
+
+# daily: delete old distfiles from the freshports jail
+fp_prune_distfiles_enable="YES"
+
 # Stuff only for production hosts
 
 # reports
