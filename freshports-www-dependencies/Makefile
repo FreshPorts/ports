@@ -1,6 +1,6 @@
 PORTNAME=	freshports
 PORTVERSION=	2.2.3
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMESUFFIX=	-www-dependencies
@@ -58,7 +58,9 @@ RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}freshports-fp-listen>=1.0.2:freshports/py-f
 		libucl>0:textproc/libucl \
 		nginx:www/nginx \
 		${PHP_PKGNAMEPREFIX}bacon-qr-code>=3.1.1:graphics/php-bacon-qr-code@${PHP_FLAVOR} \
+		${PHP_PKGNAMEPREFIX}laminas-feed>=2.26:www/php-laminas-feed@${PHP_FLAVOR} \
 		${PHP_PKGNAMEPREFIX}lbuchs-webauthn>=2.2.0:security/php-lbuchs-webauthn@${PHP_FLAVOR} \
+		${PHP_PKGNAMEPREFIX}url-highlight>=4.0.1:www/php-url-highlight@${PHP_FLAVOR} \
 		php${PHP_VER}-pear-HTML_Page2>0:devel/pear-HTML_Page2 \
 		php${PHP_VER}-pear-Pager>0:devel/pear-Pager \
 		phpmailer6>0:mail/phpmailer6
