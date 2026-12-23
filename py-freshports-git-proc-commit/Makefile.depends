@@ -1,0 +1,14 @@
+# What the git_proc_commit scripts need, whether they were installed from the
+# py-freshports-git-proc-commit package or run from a git checkout.
+#
+# Included by py-freshports-git-proc-commit and by
+# py-freshports-git-proc-commit-dependencies, so that the list is kept in one
+# place. After changing it, bump PORTREVISION in
+# py-freshports-git-proc-commit-dependencies, and in
+# py-freshports-git-proc-commit unless it is getting a new version anyway.
+
+USES=		python
+
+RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}lxml>0:devel/py-lxml@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}pygit2>=1.15.0:devel/py-pygit2@${PY_FLAVOR} \
+		git-lite>0:devel/git@lite

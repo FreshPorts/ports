@@ -1,6 +1,6 @@
 PORTNAME=	freshports-git-proc-commit
 PORTVERSION=	0.2.10
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -9,13 +9,13 @@ MAINTAINER=	dan@langille.org
 COMMENT=	Process git commits into XML
 WWW=		https://github.com/FreshPorts/git_proc_commit
 
-USES=		python shebangfix
-
 NO_BUILD=	YES
 
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}lxml>0:devel/py-lxml@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}pygit2>=1.15.0:devel/py-pygit2@${PY_FLAVOR} \
-		git-lite>0:devel/git@lite
+# USES and RUN_DEPENDS, shared with py-freshports-git-proc-commit-dependencies
+.include "${.CURDIR}/Makefile.depends"
+
+# only this port needs this
+USES+=		shebangfix
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	FreshPorts
