@@ -1,6 +1,6 @@
 PORTNAME=	freshports
 DISTVERSION=	2.16.50
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMESUFFIX=	-www
@@ -12,52 +12,19 @@ WWW=		https://github.com/FreshPorts/freshports
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		perl5 php python
-
 USE_GITHUB=	yes
 GH_ACCOUNT=	FreshPorts
 
 NO_BUILD=	YES
 
-WANT_PGSQL=	client plperl
-
-USE_PHP=	ctype dom exif fileinfo filter gd gettext hash iconv intl json \
-		mbstring opcache pgsql phar posix session simplexml tokenizer \
-		xml xmlreader xmlwriter zip zlib
-
-USERS=		freshports www
-GROUPS=		${USERS}
-
-SUB_LIST+=	FRESHPORTS_USER=freshports
-
 SUB_FILES=	freshports-www.conf.newsyslog freshports-www.conf.syslog \
 		php.conf.newsyslog
 
-FP_LOGDIR=	/var/log/freshports
+# USES, USERS, RUN_DEPENDS, CONF_FILES and so on, shared with freshports-www-dependencies
+.include "${.CURDIR}/Makefile.depends"
 
-SUB_LIST+=	FP_LOGDIR=${FP_LOGDIR}
-
-SUB_LIST+=	LOGCHECK_GROUP=logcheck
-
-# having these configuration files in different directories.. perhaps they should be consolidated.
-# In the DISTFILE, these files will have a .sample extension. Leaving that suffix off here helps us create
-# symlinks to the real file
-CONF_FILES=	config.sh database.php freshports.conf.php freshports.net.conf \
-		robots.txt vhosts.conf vhosts.conf.nginx \
-		virtualhost-common.conf virtualhost-common-ssl.conf
-INC_FILES=	common.php constants.local.php
-
-RUN_DEPENDS+=	${PHP_PKGNAMEPREFIX}bacon-qr-code>=3.1.1:graphics/php-bacon-qr-code@${PHP_FLAVOR} \
-		${PHP_PKGNAMEPREFIX}laminas-feed>=2.26:www/php-laminas-feed@${PHP_FLAVOR} \
-		${PHP_PKGNAMEPREFIX}lbuchs-webauthn>=2.2.0:security/php-lbuchs-webauthn@${PHP_FLAVOR} \
-		${PHP_PKGNAMEPREFIX}url-highlight>=4.0.1:www/php-url-highlight@${PHP_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}freshports-fp-listen>=1.0.2:freshports/py-freshports-fp-listen@${PY_FLAVOR} \
-		gettext-tools>0:devel/gettext-tools \
-		libucl>0:textproc/libucl \
-		nginx:www/nginx \
-		php${PHP_VER}-pear-HTML_Page2>0:devel/pear-HTML_Page2 \
-		php${PHP_VER}-pear-Pager>0:devel/pear-Pager \
-		phpmailer6>0:mail/phpmailer6
+# only this port has this one
+CONF_FILES+=	vhosts.conf.nginx
 
 .include <bsd.port.pre.mk>
 

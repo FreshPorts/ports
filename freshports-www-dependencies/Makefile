@@ -1,6 +1,6 @@
 PORTNAME=	freshports
 PORTVERSION=	2.2.3
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMESUFFIX=	-www-dependencies
@@ -11,65 +11,20 @@ MAINTAINER=	dan@langille.org
 COMMENT=	For use by Dan Langille only
 WWW=		https://github.com/FreshPorts/
 
-USES=		perl5 php python
-
-
-
-
-
-
-WANT_PGSQL=	client plperl
-
-USE_PHP=	ctype dom exif fileinfo filter gd gettext hash iconv intl json \
-		mbstring opcache pgsql phar posix session simplexml tokenizer \
-		xml xmlreader xmlwriter zip zlib
-
-USERS=		freshports www
-GROUPS=		${USERS}
-
-
-
-
-
-
-FP_LOGDIR=	/var/log/freshports
-
 PLIST_SUB+=	FP_DATADIR=${FP_DATADIR} \
 		FP_LOGDIR=${FP_LOGDIR}
-
-SUB_LIST+=	FP_LOGDIR=${FP_LOGDIR} \
-		FRESHPORTS_USER=freshports
-
-SUB_LIST+=	LOGCHECK_GROUP=logcheck
 
 SUB_FILES=	freshports-www.conf.newsyslog.conf \
 		freshports-www.conf.syslog.conf
 
-# having these configuration files in different directories.. perhaps they should be consolidated.
-# In the DISTFILE, these files will have a .sample extension. Leaving that suffix off here helps us create
-# symlinks to the real file
-CONF_FILES=	config.sh database.php freshports.conf.php freshports.net.conf \
-		robots.txt status-config.php vhosts.conf \
-		virtualhost-common.conf virtualhost-common-ssl.conf
-INC_FILES=	common.php constants.local.php
+# USES, USERS, RUN_DEPENDS, CONF_FILES and so on, shared with freshports-www
+.include "${.CURDIR}/../freshports-www/Makefile.depends"
 
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}freshports-fp-listen>=1.0.2:freshports/py-freshports-fp-listen@${PY_FLAVOR} \
-		gettext-tools>0:devel/gettext-tools \
-		libucl>0:textproc/libucl \
-		nginx:www/nginx \
-		${PHP_PKGNAMEPREFIX}bacon-qr-code>=3.1.1:graphics/php-bacon-qr-code@${PHP_FLAVOR} \
-		${PHP_PKGNAMEPREFIX}laminas-feed>=2.26:www/php-laminas-feed@${PHP_FLAVOR} \
-		${PHP_PKGNAMEPREFIX}lbuchs-webauthn>=2.2.0:security/php-lbuchs-webauthn@${PHP_FLAVOR} \
-		${PHP_PKGNAMEPREFIX}url-highlight>=4.0.1:www/php-url-highlight@${PHP_FLAVOR} \
-		php${PHP_VER}-pear-HTML_Page2>0:devel/pear-HTML_Page2 \
-		php${PHP_VER}-pear-Pager>0:devel/pear-Pager \
-		phpmailer6>0:mail/phpmailer6
+# only this port has this one
+CONF_FILES+=	status-config.php
 
 # these are useful to have
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}psycopg2>0:databases/py-psycopg2 \
-		git>0:devel/git \
-		libucl>0:textproc/libucl \
-		subversion>0:devel/subversion \
+RUN_DEPENDS+=	git>0:devel/git \
 		sudo>0:security/sudo
 
 NO_BUILD=	YES
