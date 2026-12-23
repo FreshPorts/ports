@@ -1,6 +1,6 @@
 PORTNAME=	freshsource
 DISTVERSION=	2.3.16
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMESUFFIX=	-www
@@ -33,16 +33,8 @@ CONF_FILES=	database.php vhosts.conf virtualhost-common.conf \
 
 INC_FILES=	common.php
 
-# icons linked from the <head> emitted by FreshPorts include/freshports.php
-# and from www/manifest.json; FreshSource has none of its own
-ICON_FILES=	android-icon-144x144.png android-icon-192x192.png \
-		android-icon-36x36.png android-icon-48x48.png \
-		android-icon-72x72.png android-icon-96x96.png \
-		favicon-16x16.png favicon-32x32.png favicon-96x96.png \
-		ms-icon-144x144.png ms-icon-150x150.png \
-		ms-icon-310x310.png ms-icon-70x70.png
-
-FP_WWWDIR=	${PREFIX}/www/freshports
+# FP_WWWDIR and FP_LINKS, shared with freshsource-www-dependencies
+.include "${.CURDIR}/Makefile.links"
 
 .include <bsd.port.pre.mk>
 
@@ -81,36 +73,9 @@ do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/etc/newsyslog.conf.d
 	${INSTALL_DATA} ${WRKDIR}/freshsource-www.conf.newsyslog.conf ${STAGEDIR}${PREFIX}/etc/newsyslog.conf.d/freshsource-www.conf.sample
 
-# freshports.conf.php
-
-# vendor directory symlink
-	${LN} -sf ${FP_WWWDIR}/vendor  ${STAGEDIR}${WWWDIR}
-	${LN} -sf ${FP_WWWDIR}/classes ${STAGEDIR}${WWWDIR}
-
-	${LN} -sf ${FP_WWWDIR}/configuration/freshports.conf.php ${STAGEDIR}${WWWDIR}/configuration
-
-	${LN} -sf ${FP_WWWDIR}/www/images/captcha ${STAGEDIR}${WWWDIR}/www/images
-.for _icon in ${ICON_FILES}
-	${LN} -sf ${FP_WWWDIR}/www/images/${_icon} ${STAGEDIR}${WWWDIR}/www/images
+# symlinks into FreshPorts
+.for _link in ${FP_LINKS}
+	${LN} -sf ${FP_WWWDIR}/${_link} ${STAGEDIR}${WWWDIR}/${_link:H}
 .endfor
-	${LN} -sf ${FP_WWWDIR}/www/css            ${STAGEDIR}${WWWDIR}/www
-	${LN} -sf ${FP_WWWDIR}/www/javascript     ${STAGEDIR}${WWWDIR}/www
-	${LN} -sf ${FP_WWWDIR}/www/fontsize.php   ${STAGEDIR}${WWWDIR}/www
-	${LN} -sf ${FP_WWWDIR}/www/language.php   ${STAGEDIR}${WWWDIR}/www
-
-	${LN} -sf ${FP_WWWDIR}/include/constants.local.php          ${STAGEDIR}${WWWDIR}/include
-	${LN} -sf ${FP_WWWDIR}/include/constants.php                ${STAGEDIR}${WWWDIR}/include
-	${LN} -sf ${FP_WWWDIR}/include/csrf.php                     ${STAGEDIR}${WWWDIR}/include
-	${LN} -sf ${FP_WWWDIR}/include/fontsize.php                 ${STAGEDIR}${WWWDIR}/include
-	${LN} -sf ${FP_WWWDIR}/include/htmlify.php                  ${STAGEDIR}${WWWDIR}/include
-	${LN} -sf ${FP_WWWDIR}/include/i18n.php                     ${STAGEDIR}${WWWDIR}/include
-	${LN} -sf ${FP_WWWDIR}/include/lib_autolink                 ${STAGEDIR}${WWWDIR}/include
-	${LN} -sf ${FP_WWWDIR}/include/new-user.php                 ${STAGEDIR}${WWWDIR}/include
-	${LN} -sf ${FP_WWWDIR}/include/password-reset-via-token.php ${STAGEDIR}${WWWDIR}/include
-	${LN} -sf ${FP_WWWDIR}/include/redirect-back.php            ${STAGEDIR}${WWWDIR}/include
-	${LN} -sf ${FP_WWWDIR}/include/spam-filter-information.php  ${STAGEDIR}${WWWDIR}/include
-
-# translations, read by include/i18n.php from ../locale
-	${LN} -sf ${FP_WWWDIR}/locale ${STAGEDIR}${WWWDIR}
 
 .include <bsd.port.post.mk>

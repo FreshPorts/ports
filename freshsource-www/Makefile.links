@@ -1,0 +1,44 @@
+# The symlinks from the FreshSource website into FreshPorts, whether FreshSource
+# was installed from the freshsource-www package or runs from a git checkout
+# (dvl and dev).
+#
+# Included by freshsource-www and by freshsource-www-dependencies, so that the
+# list is kept in one place. After changing it, update pkg-plist in both ports,
+# and bump PORTREVISION in freshsource-www-dependencies, and in freshsource-www
+# unless it is getting a new version anyway.
+
+FP_WWWDIR=	${PREFIX}/www/freshports
+
+# icons linked from the <head> emitted by FreshPorts include/freshports.php
+# and from www/manifest.json; FreshSource has none of its own
+ICON_FILES=	android-icon-144x144.png android-icon-192x192.png \
+		android-icon-36x36.png android-icon-48x48.png \
+		android-icon-72x72.png android-icon-96x96.png \
+		favicon-16x16.png favicon-32x32.png favicon-96x96.png \
+		ms-icon-144x144.png ms-icon-150x150.png \
+		ms-icon-310x310.png ms-icon-70x70.png
+
+# Each path is the same in both websites: ${WWWDIR}/<path> is a symlink to
+# ${FP_WWWDIR}/<path>.  locale has the translations, read by include/i18n.php
+# from ../locale
+FP_LINKS=	classes \
+		configuration/freshports.conf.php \
+		include/constants.local.php \
+		include/constants.php \
+		include/csrf.php \
+		include/fontsize.php \
+		include/htmlify.php \
+		include/i18n.php \
+		include/lib_autolink \
+		include/new-user.php \
+		include/password-reset-via-token.php \
+		include/redirect-back.php \
+		include/spam-filter-information.php \
+		locale \
+		vendor \
+		www/css \
+		www/fontsize.php \
+		www/images/captcha \
+		www/javascript \
+		www/language.php \
+		${ICON_FILES:S|^|www/images/|}
