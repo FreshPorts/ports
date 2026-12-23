@@ -1,6 +1,6 @@
 PORTNAME=	freshports
 PORTVERSION=	2.2.3
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	freshports
 MASTER_SITES=	# none
 PKGNAMESUFFIX=	-www-dependencies
@@ -19,9 +19,6 @@ SUB_FILES=	freshports-www.conf.newsyslog.conf \
 
 # USES, USERS, RUN_DEPENDS, CONF_FILES and so on, shared with freshports-www
 .include "${.CURDIR}/../freshports-www/Makefile.depends"
-
-# only this port has this one
-CONF_FILES+=	status-config.php
 
 # these are useful to have
 RUN_DEPENDS+=	git>0:devel/git \

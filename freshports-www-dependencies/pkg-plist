@@ -7,7 +7,6 @@ etc/syslog.d/freshports-www.conf.sample
 %%WWWDIR%%/configuration/freshports.conf.php
 %%WWWDIR%%/configuration/freshports.net.conf
 %%WWWDIR%%/configuration/robots.txt
-%%WWWDIR%%/configuration/status-config.php
 %%WWWDIR%%/configuration/vhosts.conf
 %%WWWDIR%%/configuration/virtualhost-common-ssl.conf
 %%WWWDIR%%/configuration/virtualhost-common.conf
