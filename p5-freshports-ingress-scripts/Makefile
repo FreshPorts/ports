@@ -9,8 +9,6 @@ MAINTAINER=	dan@langille.org
 COMMENT=	For use by Dan Langille only
 WWW=		https://github.com/FreshPorts/ingress-scripts
 
-USES=		perl5 pgsql python shebangfix
-
 USE_GITHUB=	yes
 GH_ACCOUNT=	FreshPorts
 GH_PROJECT=	ingress-scripts
@@ -21,31 +19,17 @@ NO_BUILD=	YES
 
 SHEBANG_FILES=	index_pkgversions.py process_vuxml_import_temp_file.py
 
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}psycopg2>0:databases/py-psycopg2@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}pygit2>0:devel/py-pygit2 \
-		git-lite>0:devel/git@lite \
-		logcheck>0:security/logcheck \
-		p5-DBD-Pg>0:databases/p5-DBD-Pg \
-		p5-File-Temp>0:devel/p5-File-Temp \
-		p5-freshports-ingress-modules>=2.3.15:freshports/p5-freshports-ingress-modules \
-		p5-IO-String>0:devel/p5-IO-String \
-		p5-Text-CSV_XS>0:textproc/p5-Text-CSV_XS \
-		p5-Text-Wrapper>0:textproc/p5-Text-Wrapper \
-		p5-XML-DOM-XPath>=0:textproc/p5-XML-DOM-XPath \
-		p5-XML-Writer>0:textproc/p5-XML-Writer \
-		sudo>0:security/sudo
+# USES, USERS, RUN_DEPENDS and so on, shared with p5-FreshPorts-Scripts-Dependencies
+.include "${.CURDIR}/Makefile.depends"
 
-WANT_PGSQL=	client
-
-USERS=		freshports ingress
-GROUPS=		${USERS}
+# only this port needs these
+USES+=		shebangfix
+RUN_DEPENDS+=	p5-freshports-ingress-modules>=2.3.15:freshports/p5-freshports-ingress-modules
 
 FP_DATADIR=		/var/db/freshports
 FP_JAILS_DIR=		/jails
 FP_JAIL_PATH=		${FP_JAILS_DIR}/freshports
 INGRESS_DATADIR=	/var/db/ingress
-ETCDIR=			${PREFIX}/etc/freshports
-FP_LOGDIR=		/var/log/freshports
 FP_LIBEXEC=		libexec/freshports
 
 #
