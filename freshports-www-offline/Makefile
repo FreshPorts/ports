@@ -1,5 +1,5 @@
 PORTNAME=	freshports-www-offline
-PORTVERSION=	0.0.3
+PORTVERSION=	0.0.4
 CATEGORIES=	freshports  
 MASTER_SITES=	# none
 
