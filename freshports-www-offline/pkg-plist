@@ -1,4 +1,5 @@
 %%WWWDIR%%/LICENSE
 %%WWWDIR%%/README.md
+%%WWWDIR%%/maintenance.html
 @sample %%WWWDIR%%/nginx-includes/offline.conf.sample
 %%WWWDIR%%/nginx-includes/offline.inc
