@@ -1,5 +1,5 @@
 PORTNAME=	freshports-ingress-modules
-PORTVERSION=	2.3.16
+PORTVERSION=	2.3.17
 PORTREVISION=	0
 CATEGORIES=	freshports
 MASTER_SITES=	# none
